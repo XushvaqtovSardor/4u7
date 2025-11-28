@@ -1,0 +1,65 @@
+### Register new user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test123456"
+}
+
+### Login with admin
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "admin"
+}
+
+### Login with test user
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test123456"
+}
+
+### Get profile (requires auth token)
+GET http://localhost:3000/auth/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get admin data (requires admin role)
+GET http://localhost:3000/auth/admin
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get all users (admin only)
+GET http://localhost:3000/users
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+### Get user by ID (requires auth)
+GET http://localhost:3000/users/1
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Create new user
+POST http://localhost:3000/users
+Content-Type: application/json
+
+{
+  "email": "newuser@example.com",
+  "password": "password123",
+  "role": "user"
+}
+
+### Update user (requires auth)
+PATCH http://localhost:3000/users/1
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "email": "updated@example.com"
+}
+
+### Delete user (admin only)
+DELETE http://localhost:3000/users/2
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
