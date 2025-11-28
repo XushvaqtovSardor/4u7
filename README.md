@@ -23,12 +23,44 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+NestJS Authentication & Authorization loyihasi. Bu loyihada JWT autentifikatsiya, rol asosli ruxsat berish (RBAC), va to'liq user management tizimi amalga oshirilgan.
+
+## Xususiyatlari
+
+- ✅ JWT autentifikatsiya (login/register)
+- ✅ Role-based access control (RBAC)
+- ✅ JWT Auth Guard
+- ✅ Roles Guard
+- ✅ User management (CRUD)
+- ✅ Password hashing (bcrypt)
+- ✅ Environment variables (.env)
+- ✅ Validation (class-validator)
+- ✅ TypeScript
+
+## Texnologiyalar
+
+- NestJS 11
+- TypeScript
+- JWT (JSON Web Tokens)
+- Passport.js
+- bcrypt
+- class-validator
+- @nestjs/config
 
 ## Project setup
 
 ```bash
 $ pnpm install
+```
+
+## Environment Variables
+
+`.env` faylini yarating va quyidagi ma'lumotlarni kiriting:
+
+```env
+JWT_SECRET=your-super-secret-key-change-this-in-production
+JWT_EXPIRES_IN=1d
+PORT=3000
 ```
 
 ## Compile and run the project
@@ -43,6 +75,89 @@ $ pnpm run start:dev
 # production mode
 $ pnpm run start:prod
 ```
+
+## API Endpoints
+
+### Auth Endpoints
+
+#### POST /auth/register
+Yangi foydalanuvchi ro'yxatdan o'tkazish
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+#### POST /auth/login
+Tizimga kirish
+```json
+{
+  "email": "admin@gmail.com",
+  "password": "admin"
+}
+```
+
+#### GET /auth/profile
+Foydalanuvchi profilini olish (JWT token kerak)
+```
+Authorization: Bearer <token>
+```
+
+#### GET /auth/admin
+Admin ma'lumotlarini olish (Admin roli kerak)
+```
+Authorization: Bearer <admin_token>
+```
+
+### Users Endpoints
+
+#### GET /users
+Barcha foydalanuvchilarni ko'rish (Admin roli kerak)
+```
+Authorization: Bearer <admin_token>
+```
+
+#### GET /users/:id
+Foydalanuvchini ID bo'yicha olish (JWT token kerak)
+```
+Authorization: Bearer <token>
+```
+
+#### POST /users
+Yangi foydalanuvchi yaratish
+```json
+{
+  "email": "newuser@example.com",
+  "password": "password123",
+  "role": "user"
+}
+```
+
+#### PATCH /users/:id
+Foydalanuvchi ma'lumotlarini yangilash (JWT token kerak)
+```json
+{
+  "email": "updated@example.com"
+}
+```
+
+#### DELETE /users/:id
+Foydalanuvchini o'chirish (Admin roli kerak)
+```
+Authorization: Bearer <admin_token>
+```
+
+## Default Users
+
+Loyiha avtomatik ravishda admin foydalanuvchini yaratadi:
+- **Email:** admin@gmail.com
+- **Password:** admin
+- **Role:** admin
+
+## Testing
+
+`api-test.http` faylidan foydalanib REST Client extension orqali API larni test qilishingiz mumkin.
 
 ## Run tests
 
