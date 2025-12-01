@@ -89,6 +89,17 @@ Yangi foydalanuvchi ro'yxatdan o'tkazish
 }
 ```
 
+Yoki role ni belgilash bilan:
+```json
+{
+  "email": "admin@example.com",
+  "password": "admin123456",
+  "role": "admin"
+}
+```
+
+**Role qiymatlari:** `user` (default) yoki `admin`
+
 #### POST /auth/login
 Tizimga kirish
 ```json
@@ -118,14 +129,24 @@ Barcha foydalanuvchilarni ko'rish (Admin roli kerak)
 Authorization: Bearer <admin_token>
 ```
 
+#### GET /users/me
+O'z profilini ko'rish (JWT token kerak, har qanday user)
+```
+Authorization: Bearer <token>
+```
+
 #### GET /users/:id
-Foydalanuvchini ID bo'yicha olish (JWT token kerak)
+Foydalanuvchini ID bo'yicha olish
+- Admin: har qanday userni ko'ra oladi
+- User: faqat o'z profilini ko'ra oladi
 ```
 Authorization: Bearer <token>
 ```
 
 #### POST /users
-Yangi foydalanuvchi yaratish
+Yangi foydalanuvchi yaratish (JWT token kerak)
+- Admin: admin yoki user yarata oladi
+- User: faqat user yarata oladi (admin yarata olmaydi)
 ```json
 {
   "email": "newuser@example.com",
@@ -135,7 +156,9 @@ Yangi foydalanuvchi yaratish
 ```
 
 #### PATCH /users/:id
-Foydalanuvchi ma'lumotlarini yangilash (JWT token kerak)
+Foydalanuvchi ma'lumotlarini yangilash
+- Admin: har qanday userni yangilashi va rolini o'zgartirishi mumkin
+- User: faqat o'z ma'lumotlarini yangilashi mumkin (rolini o'zgartira olmaydi)
 ```json
 {
   "email": "updated@example.com"
@@ -154,6 +177,27 @@ Loyiha avtomatik ravishda admin foydalanuvchini yaratadi:
 - **Email:** admin@gmail.com
 - **Password:** admin
 - **Role:** admin
+
+## Role-Based Permissions
+
+| Endpoint | Admin | User |
+|----------|-------|------|
+| POST /auth/login | ✅ | ✅ |
+| POST /auth/register | ✅ | ✅ |
+| GET /auth/profile | ✅ | ✅ |
+| GET /auth/admin | ✅ | ❌ |
+| GET /users | ✅ | ❌ |
+| GET /users/me | ✅ | ✅ |
+| GET /users/:id | ✅ (har qanday user) | ✅ (faqat o'zi) |
+| POST /users | ✅ (admin yarata oladi) | ✅ (faqat user yarata oladi) |
+| PATCH /users/:id | ✅ (har qanday user, rol o'zgartira oladi) | ✅ (faqat o'zi, rol o'zgartira olmaydi) |
+| DELETE /users/:id | ✅ | ❌ |
+
+### Tushuntirish:
+- **Admin**: Hamma narsaga to'liq ruxsati bor
+- **User**: Faqat o'z ma'lumotlarini ko'rishi va tahrirlashi mumkin
+- User o'z rolini "admin" ga o'zgartira olmaydi
+- User admin foydalanuvchi yarata olmaydi
 
 ## Testing
 
