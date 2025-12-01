@@ -1,10 +1,30 @@
-### Register new user
+### Register new user (default role: user)
 POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
   "email": "test@example.com",
   "password": "test123456"
+}
+
+### Register new user with role specified
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "user123456",
+  "role": "user"
+}
+
+### Register new admin user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "newadmin@example.com",
+  "password": "admin123456",
+  "role": "admin"
 }
 
 ### Login with admin
@@ -37,13 +57,18 @@ Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
 GET http://localhost:3000/users
 Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
 
-### Get user by ID (requires auth)
+### Get my profile (any authenticated user)
+GET http://localhost:3000/users/me
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get user by ID (admin can view anyone, user can only view themselves)
 GET http://localhost:3000/users/1
 Authorization: Bearer YOUR_TOKEN_HERE
 
-### Create new user
+### Create new user (authenticated users, but only admin can create admin role)
 POST http://localhost:3000/users
 Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
 
 {
   "email": "newuser@example.com",
@@ -51,13 +76,43 @@ Content-Type: application/json
   "role": "user"
 }
 
-### Update user (requires auth)
-PATCH http://localhost:3000/users/1
+### Create admin user (only admin can do this)
+POST http://localhost:3000/users
 Content-Type: application/json
-Authorization: Bearer YOUR_TOKEN_HERE
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+{
+  "email": "newadmin@example.com",
+  "password": "admin123456",
+  "role": "admin"
+}
+
+### Update own profile (any user can update their own profile)
+PATCH http://localhost:3000/users/2
+Content-Type: application/json
+Authorization: Bearer YOUR_USER_TOKEN_HERE
 
 {
   "email": "updated@example.com"
+}
+
+### Update own profile trying to change role (FORBIDDEN - only admin can change roles)
+PATCH http://localhost:3000/users/2
+Content-Type: application/json
+Authorization: Bearer YOUR_USER_TOKEN_HERE
+
+{
+  "role": "admin"
+}
+
+### Admin updates any user
+PATCH http://localhost:3000/users/2
+Content-Type: application/json
+Authorization: Bearer YOUR_ADMIN_TOKEN_HERE
+
+{
+  "email": "adminupdated@example.com",
+  "role": "admin"
 }
 
 ### Delete user (admin only)

@@ -28,7 +28,7 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const user = await this.validateUser(loginDto.email, loginDto.password);
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException('Invalid');
     }
     const payload = { email: user.email, sub: user.id, role: user.role };
     return {
@@ -38,9 +38,11 @@ export class AuthService {
   }
 
   async register(registerDto: RegisterDto) {
+    const role = registerDto.role || 'user';
     const user = await this.usersService.create(
       registerDto.email,
       registerDto.password,
+      role,
     );
     const payload = { email: user.email, sub: user.id, role: user.role };
     return {
